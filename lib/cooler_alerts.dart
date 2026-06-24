@@ -117,6 +117,9 @@ class CoolerAlerts {
 
     /// Reverse the order of the buttons
     bool reverseBtnOrder = false,
+    double? buttonHeight,
+    EdgeInsetsGeometry? buttonPadding,
+    double? buttonBorderRadius,
   }) {
     if (autoCloseDuration != null) {
       Future.delayed(autoCloseDuration, () {
@@ -156,6 +159,9 @@ class CoolerAlerts {
       closeOnConfirmBtnTap: closeOnConfirmBtnTap,
       autoCloseDuration: autoCloseDuration,
       reverseBtnOrder: reverseBtnOrder,
+      buttonHeight: buttonHeight,
+      buttonPadding: buttonPadding,
+      buttonBorderRadius: buttonBorderRadius,
     );
 
     final dialog = AlertDialog(

@@ -31,7 +31,8 @@ class CoolAlertButtons extends StatelessWidget {
   }
 
   Widget _okayBtn(context) {
-    final showCancelBtn = options.type == CoolAlertType.confirm ? true : options.showCancelBtn!;
+    final showCancelBtn =
+        options.type == CoolAlertType.confirm ? true : options.showCancelBtn!;
 
     final okayBtn = _buildButton(
       context: context,
@@ -58,7 +59,8 @@ class CoolAlertButtons extends StatelessWidget {
   }
 
   Widget _cancelBtn(context) {
-    final showCancelBtn = options.type == CoolAlertType.confirm ? true : options.showCancelBtn!;
+    final showCancelBtn =
+        options.type == CoolAlertType.confirm ? true : options.showCancelBtn!;
 
     final cancelBtn = _buildButton(
       context: context,
@@ -83,6 +85,7 @@ class CoolAlertButtons extends StatelessWidget {
     required String text,
     VoidCallback? onTap,
   }) {
+    final borderRadius = options.buttonBorderRadius ?? 30.0;
     final btnText = Text(
       text,
       style: _defaultTextStyle(isOkayBtn),
@@ -90,9 +93,11 @@ class CoolAlertButtons extends StatelessWidget {
 
     final okayBtn = MaterialButton(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(30.0),
+        borderRadius: BorderRadius.circular(borderRadius),
       ),
       elevation: 0,
+      height: options.buttonHeight,
+      padding: options.buttonPadding,
       color: options.confirmBtnColor ?? Theme.of(context!).primaryColor,
       onPressed: onTap,
       child: Center(
@@ -100,10 +105,16 @@ class CoolAlertButtons extends StatelessWidget {
       ),
     );
 
-    final cancelBtn = GestureDetector(
-      onTap: onTap,
-      child: Center(
-        child: btnText,
+    final cancelBtn = SizedBox(
+      height: options.buttonHeight,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Padding(
+          padding: options.buttonPadding ?? EdgeInsets.zero,
+          child: Center(
+            child: btnText,
+          ),
+        ),
       ),
     );
 
